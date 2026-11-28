@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Live Chat Quick Combos"
+  },
+  "extDesc": {
+    "message": "Adds customizable quick combos (text, emoji, membership stickers) to YouTube live chat, with general and per-channel sets."
+  },
+  "actionTitle": {
+    "message": "Quick Combos: manage combos and settings"
+  }
+}

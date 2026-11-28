@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "0.4.1",
+  "description": "__MSG_extDesc__",
+  "permissions": [
+    "storage",
+    "downloads",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/live_chat?*"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": [
+        "i18n.js",
+        "common.js",
+        "selectors.js",
+        "content-chat.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/live_chat?*"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "js": [
+        "harvest-main.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "__MSG_actionTitle__"
+  },
+  "default_locale": "en"
+}

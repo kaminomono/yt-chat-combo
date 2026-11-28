@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "直播聊天室快速組合"
+  },
+  "extDesc": {
+    "message": "在 YouTube 直播聊天室加入可自訂的快速組合（文字、emoji、會員貼圖），分通用與頻道專用。"
+  },
+  "actionTitle": {
+    "message": "快速組合：管理組合與設定"
+  }
+}

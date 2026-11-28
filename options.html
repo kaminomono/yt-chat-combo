@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Live Chat Quick Combos</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  body { font: 14px/1.5 "Noto Sans TC", "Microsoft JhengHei", "Noto Sans JP", "Yu Gothic UI", Meiryo, Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; border-bottom: 1px solid #8884; padding-bottom: 4px; }
+  button, select, input[type=text], input[type=number] { font: inherit; padding: 4px 10px; }
+  button { cursor: pointer; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .row { display: flex; gap: 8px; align-items: center; padding: 8px; margin: 6px 0; border: 1px solid #8886; border-radius: 8px; }
+  .meta { flex: 1; min-width: 0; }
+  .meta b { font-size: 12px; opacity: .75; }
+  .combo { white-space: pre-wrap; word-break: break-all; }
+  .combo img, .pv img, .prow img { height: 24px; width: auto; vertical-align: middle; }
+  .ops { display: flex; gap: 4px; flex-shrink: 0; }
+  .muted { opacity: .65; font-size: 12px; }
+  dialog { width: min(560px, 92vw); border: 1px solid #8886; border-radius: 10px; padding: 16px; }
+  dialog label { display: block; margin: 8px 0; }
+  dialog label input, dialog label select { display: block; width: 100%; box-sizing: border-box; margin-top: 2px; }
+  .prow { display: flex; gap: 4px; align-items: center; margin: 4px 0; }
+  .prow input { flex: 1; min-width: 0; }
+  .prow code { flex: 1; opacity: .7; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .actions .undo { margin-right: auto; }
+  dialog { max-height: 90vh; overflow: auto; }
+  .grip { cursor: grab; user-select: none; padding: 0 4px; opacity: .6; }
+  .grip:active { cursor: grabbing; }
+  .row.dragging, .prow.dragging { opacity: .4; }
+  .row.over-top { box-shadow: 0 -2px 0 #1a73e8; }
+  .row.over-bottom { box-shadow: 0 2px 0 #1a73e8; }
+  .prow.over-top { box-shadow: 0 -2px 0 #1a73e8; }
+  .prow.over-bottom { box-shadow: 0 2px 0 #1a73e8; }
+  .lib { display: flex; flex-wrap: wrap; gap: 4px; max-height: 140px; overflow: auto; margin-top: 4px; padding: 6px; border: 1px solid #8886; border-radius: 6px; }
+  .lib button { padding: 2px; line-height: 0; }
+  .lib img { height: 28px; width: auto; }
+  [hidden] { display: none !important; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .head h1 { margin: 8px 0; }
+  /* 凍結在最上方：分頁列 + 組合管理的「範圍／頻道名稱」列，往下捲動時不會消失 */
+  .top { position: sticky; top: 0; z-index: 10; background: Canvas; padding-top: 6px; border-bottom: 1px solid #8886; }
+  .tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+  .tabs button { border: none; border-bottom: 3px solid transparent; background: none; padding: 8px 14px; font: inherit; color: inherit; opacity: .7; }
+  .tabs button:hover { opacity: 1; }
+  .tabs button.active { border-bottom-color: #1a73e8; font-weight: 600; opacity: 1; }
+  #toolbar { padding-bottom: 2px; }
+  .row.fixed { opacity: .85; border-style: dashed; }
+  .grip.off { cursor: default; opacity: .5; }
+  .files { margin: 6px 0; padding-left: 18px; font-size: 12px; }
+  h2:first-child { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1 data-i18n="app.title"></h1>
+  <label><span data-i18n="lang.label"></span> <select id="lang"></select></label>
+</div>
+
+<div class="top" id="top">
+  <nav class="tabs" id="tabs">
+    <button data-tab="combos" data-i18n="tab.combos"></button>
+    <button data-tab="order" data-i18n="tab.order"></button>
+    <button data-tab="settings" data-i18n="tab.settings"></button>
+    <button data-tab="backup" data-i18n="tab.backup"></button>
+  </nav>
+  <div id="toolbar">
+    <div class="bar">
+      <label><span data-i18n="tb.scope"></span> <select id="scope"></select></label>
+      <button id="add" data-i18n="tb.addCombo"></button>
+      <button id="addchan" data-i18n="tb.addChannel"></button>
+    </div>
+    <div class="bar" id="chanbar" hidden>
+      <label><span data-i18n="tb.channelName"></span> <input type="text" id="chname"></label>
+      <button id="delchan" data-i18n="tb.delChannel"></button>
+    </div>
+  </div>
+</div>
+
+<section id="tab-combos">
+  <p class="muted" data-i18n="combos.tip"></p>
+  <div id="list"></div>
+</section>
+
+<section id="tab-order" hidden>
+  <h2 data-i18n="tab.order"></h2>
+  <p class="muted" data-i18n="order.tip"></p>
+  <div id="orderlist"></div>
+</section>
+
+<section id="tab-settings" hidden>
+  <h2 data-i18n="tab.settings"></h2>
+  <div class="bar">
+    <label><span data-i18n="set.width"></span> <input type="number" id="pw" min="200" max="480" step="10"> px</label>
+    <label><span data-i18n="set.height"></span> <input type="number" id="ph" min="120" max="600" step="10"> px</label>
+    <button id="resetsize" data-i18n="set.reset" data-i18n-title="set.resetTip"></button>
+  </div>
+  <div class="bar"><label><input type="checkbox" id="po"> <span data-i18n="set.defaultOpen"></span></label></div>
+  <div class="bar"><label><input type="checkbox" id="pc"> <span data-i18n="set.autoCollapse"></span></label></div>
+  <p class="muted" data-i18n="set.note"></p>
+</section>
+
+<section id="tab-backup" hidden>
+  <h2 data-i18n="bk.allH"></h2>
+  <p class="muted" data-i18n="bk.allNote"></p>
+  <div class="bar">
+    <button id="exp-all" data-i18n="bk.expAll"></button>
+    <button id="imp-merge" data-i18n="bk.impMerge"></button>
+    <button id="imp-over" data-i18n="bk.impOver"></button>
+  </div>
+
+  <h2 data-i18n="bk.oneH"></h2>
+  <div class="bar">
+    <label><span data-i18n="bk.oneChannel"></span> <select id="exp-one-scope"></select></label>
+    <button id="exp-one" data-i18n="bk.expOne"></button>
+  </div>
+  <div class="bar">
+    <button id="imp1-merge" data-i18n="bk.imp1Merge"></button>
+    <button id="imp1-over" data-i18n="bk.imp1Over"></button>
+  </div>
+  <p class="muted" data-i18n="bk.oneNote"></p>
+
+  <h2 data-i18n="bk.autoH"></h2>
+  <div class="bar">
+    <label><input type="checkbox" id="bk-enabled"> <span data-i18n="bk.enable"></span></label>
+    <label><span data-i18n="bk.interval"></span>
+      <select id="bk-interval">
+        <option value="1" data-i18n="bk.every1"></option>
+        <option value="6" data-i18n="bk.every6"></option>
+        <option value="12" data-i18n="bk.every12"></option>
+        <option value="24" data-i18n="bk.every24"></option>
+        <option value="72" data-i18n="bk.every72"></option>
+        <option value="168" data-i18n="bk.every168"></option>
+      </select>
+    </label>
+    <label><span data-i18n="bk.keep"></span> <input type="number" id="bk-keep" min="1" max="100" step="1" style="width:5em"></label>
+  </div>
+  <div class="bar">
+    <button id="bk-now" data-i18n="bk.now"></button>
+    <button id="bk-show" data-i18n="bk.show"></button>
+  </div>
+  <p id="bk-status" class="muted"></p>
+  <ul id="bk-files" class="files"></ul>
+  <p class="muted" data-i18n="bk.note"></p>
+</section>
+
+<input type="file" id="file" accept="application/json,.json" hidden>
+
+<dialog id="dlg"></dialog>
+
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

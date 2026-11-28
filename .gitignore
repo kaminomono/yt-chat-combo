@@ -1,0 +1,22 @@
+# 打包輸出
+dist/
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# AMO 上傳金鑰與暫存（切勿提交）
+.amo-upload-uuid
+*JWT*
+*secret*
+.env
+
+# 文件草稿
+*.docx
+~$*
+
+# 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini
