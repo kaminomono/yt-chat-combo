@@ -12,6 +12,7 @@
 ├─ selectors.js         YouTube DOM 選擇器（改版時只需改這裡）
 ├─ i18n.js / _locales/  多語系（繁中／English／日本語）
 ├─ options.html/.js     管理頁
+├─ build-firefox.bat    雙擊即可產生 Firefox 版（呼叫 firefox/build.ps1）
 └─ firefox/
    ├─ manifest.json     Firefox 版 manifest（其餘程式碼與 Chromium 版共用）
    └─ build.ps1         產生 Firefox 版到 dist/firefox
@@ -25,7 +26,7 @@
 
 ## 安裝：Firefox（128 以上）
 Firefox 版與 Chromium 版共用同一份程式碼，只有 manifest 不同（`firefox/manifest.json`）。
-1. 在專案根目錄執行：`powershell -ExecutionPolicy Bypass -File firefox/build.ps1`，會輸出到 `dist/firefox`
+1. 雙擊專案根目錄的 `build-firefox.bat`（或在根目錄執行 `powershell -ExecutionPolicy Bypass -File firefox/build.ps1`），會輸出到 `dist/firefox`
 2. 測試：Firefox 開啟 `about:debugging` →「此 Firefox」→「載入暫用附加元件」→ 選 `dist/firefox/manifest.json`
 3. 打包上架：`cd dist/firefox` 後執行 `web-ext build`（或 `web-ext sign`；AMO 的 JWT 金鑰請勿提交到 repo）
 4. 修改版本號時，`manifest.json` 與 `firefox/manifest.json` 兩邊都要改
