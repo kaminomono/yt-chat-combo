@@ -21,7 +21,7 @@
 ## 安裝：Chrome / Edge / Brave（載入未封裝項目）
 1. 下載本專案（`git clone` 或 GitHub 上的 Code → Download ZIP 後解壓縮）
 2. 開啟擴充功能頁：Chrome `chrome://extensions`／Edge `edge://extensions`／Brave `brave://extensions`
-3. 開啟「開發人員模式」→「載入未封裝項目」→ 選擇 `yt-chat-combo` 資料夾
+3. 開啟「開發人員模式」→「載入未封裝項目」→ 選擇 `yt-chat-combo` 資料夾 （擴充功能載入後，**資料夾就不能移動了**）
 4. 重新整理 YouTube 直播頁面（改過程式碼後，擴充功能要按重新載入，**頁面也要重新整理**）
 
 ## 安裝：Firefox（128 以上）
