@@ -2,6 +2,11 @@
 
 在 YouTube 直播聊天室旁加上「快速組合」面板：把常用的文字 + 會員貼圖／emoji 存成組合，一鍵插入輸入框。支援 Chrome / Edge / Brave 等 Chromium 瀏覽器與 Firefox。
 
+## 效果圖
+<img src="docs/screenshot.png" alt="快速組合面板展開於直播聊天室右下方" width="520">
+
+> 註：效果圖中的聊天室畫面擷取自頻道 [白玖ウタノ（UTANO ch.）](https://www.youtube.com/channel/UCNskpCCH661BeRJkN8n8d-A)，畫面中的貼圖與頻道內容版權皆屬原頻道所有。
+
 ## 專案結構
 ```
 ├─ manifest.json        Chromium 版 manifest（主要版本）
@@ -12,6 +17,7 @@
 ├─ selectors.js         YouTube DOM 選擇器（改版時只需改這裡）
 ├─ i18n.js / _locales/  多語系（繁中／English／日本語）
 ├─ options.html/.js     管理頁
+├─ docs/              README 用的效果圖
 ├─ build-firefox.bat    雙擊即可產生 Firefox 版（呼叫 firefox/build.ps1）
 └─ firefox/
    ├─ manifest.json     Firefox 版 manifest（其餘程式碼與 Chromium 版共用）
